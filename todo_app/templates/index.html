@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>📝 My To-Do List</h2>
+    </nav>
+
+    <div class="container">
+        <form action="/add" method="POST" class="task-form">
+            <input type="text" name="task" placeholder="Enter a new task..." required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <ul class="task-list">
+            {% for t in tasks %}
+            <li class="task-item {% if t.done %}done{% endif %}">
+                <span>{{ t.task }}</span>
+                <div class="actions">
+                    <a href="/complete/{{ loop.index0 }}" class="complete-btn">
+                        {% if t.done %}Undo{% else %}Done{% endif %}
+                    </a>
+                    <a href="/delete/{{ loop.index0 }}" class="delete-btn">Delete</a>
+                </div>
+            </li>
+            {% else %}
+            <li class="empty">✨ No tasks yet — Add one above!</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <footer>
+        <p>© 2025 My To-Do App | Built with Flask & ❤</p>
+    </footer>
+</body>
+</html>
